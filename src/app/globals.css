@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: #03040a;
+  --foreground: #f8fafc;
+  --panel: #080b16;
+  --graphite: #151821;
+  --cyan: #67e8f9;
+  --violet: #a78bfa;
+  --silver: #d8dee9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(103, 232, 249, 0.28);
+  color: #ffffff;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.section-band {
+  background:
+    linear-gradient(180deg, rgba(3, 4, 10, 0.98), rgba(6, 8, 18, 0.98)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 0,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 120px
+    );
+}
+
+.scene-vignette {
+  background:
+    linear-gradient(90deg, rgba(3, 4, 10, 0.98) 0%, rgba(3, 4, 10, 0.72) 32%, rgba(3, 4, 10, 0.2) 62%, rgba(3, 4, 10, 0.86) 100%),
+    linear-gradient(180deg, rgba(3, 4, 10, 0.12) 0%, rgba(3, 4, 10, 0.12) 54%, rgba(3, 4, 10, 0.92) 100%);
+}
+
+.ambient-grid {
+  background-image:
+    linear-gradient(rgba(103, 232, 249, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(167, 139, 250, 0.06) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: linear-gradient(180deg, transparent 0%, black 18%, black 72%, transparent 100%);
+}
+
+.hologram-panel,
+.luna-interface,
+.developer-console,
+.research-graph {
+  position: relative;
+  overflow: hidden;
+}
+
+.hologram-panel::before,
+.luna-interface::before,
+.developer-console::before,
+.research-graph::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, rgba(103, 232, 249, 0.16), transparent 28%),
+    linear-gradient(290deg, rgba(167, 139, 250, 0.12), transparent 34%);
+  opacity: 0.78;
+}
+
+.hologram-panel > *,
+.luna-interface > *,
+.developer-console > *,
+.research-graph > * {
+  position: relative;
+  z-index: 1;
+}
+
+.perspective-stage {
+  perspective: 1600px;
+}
+
+.luna-interface {
+  transform-style: preserve-3d;
+}
+
+.roadmap-step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(103, 232, 249, 0.13), transparent 36%);
+}
+
+@media (max-width: 768px) {
+  .scene-vignette {
+    background:
+      linear-gradient(180deg, rgba(3, 4, 10, 0.72) 0%, rgba(3, 4, 10, 0.52) 42%, rgba(3, 4, 10, 0.96) 100%),
+      linear-gradient(90deg, rgba(3, 4, 10, 0.92), rgba(3, 4, 10, 0.45));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
